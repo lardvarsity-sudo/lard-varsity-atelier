@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ATELIER® | Creative House for Modern Brands & AI-Powered Design</title>
+<meta name="description" content="ATELIER builds modern brands through strategy, AI-powered creativity, web design, digital experiences, and premium storytelling. Home of LARD VARSITY, where timeless design meets purposeful innovation.">
+<meta name="keywords" content="Creative Studio, Creative House, Brand Identity, Brand Strategy, Creative Direction, Web Design, AI Design, AI Content Creation, Digital Experiences, Luxury Branding, Editorial Design, Minimal Design, Portfolio, Creative Agency, Fashion Branding, Nigeria Design Studio, LARD VARSITY, ATELIER">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="images/hero-founder.jpg" fetchpriority="high">
+</head>
+<body>
+
+<div class="announce-bar" id="announceBar">Free shipping on all orders. New drop now live — <a href="#/shop">Shop the collection →</a></div>
+
+<header id="header">
+  <div class="wrap header-inner">
+    <a href="#home" class="logo">ATELIER®</a>
+    <nav class="desktop-nav">
+      <a href="#home">Home</a>
+      <a href="#studio">Studio</a>
+      <a href="#work">Work</a>
+      <a href="#ventures">Ventures</a>
+      <a href="#journal">Journal</a>
+      <a href="#/shop">Shop</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-icons">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <a class="icon-btn" href="#/account/login" id="headerAccountLink" aria-label="Account">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </a>
+      <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+        <span class="icon-count" id="wishlistCount" hidden>0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path></svg>
+        <span class="icon-count" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+    <a href="#contact" class="header-cta">Start a Project</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileCloseBtn" aria-label="Close menu">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+  <a href="#home">Home</a>
+  <a href="#studio">Studio</a>
+  <a href="#work">Work</a>
+  <a href="#ventures">Ventures</a>
+  <a href="#journal">Journal</a>
+  <a href="#/shop">Shop</a>
+  <a href="#contact">Contact</a>
+  <a href="#/account/login" id="mobileAccountLink">Account</a>
+  <a href="#contact" class="header-cta">Start a Project</a>
+</div>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" id="searchCloseBtn" aria-label="Close search">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+  <div class="search-inner">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search products…" autocomplete="off" />
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</div>
+
+<!-- ===================== CART DRAWER ===================== -->
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <h3>Your Bag</h3>
+    <button class="icon-btn" id="cartCloseBtn" aria-label="Close cart">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <div class="cart-drawer-items" id="cartDrawerItems"></div>
+  <div class="cart-drawer-footer">
+    <div class="summary-line"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+    <div class="summary-line"><span>Estimated Shipping</span><span>Free</span></div>
+    <a href="#/shop" class="btn btn-border cart-continue-btn" id="continueShoppingBtn">Continue Shopping</a>
+    <a href="#/checkout" class="btn btn-dark cart-checkout-btn" id="checkoutBtn">Checkout</a>
+  </div>
+</div>
+
+<!-- ===================== NEWSLETTER POPUP ===================== -->
+<div class="newsletter-popup-backdrop" id="newsletterBackdrop"></div>
+<div class="newsletter-popup" id="newsletterPopup">
+  <button class="icon-btn newsletter-popup-close" id="newsletterCloseBtn" aria-label="Close">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+  <div class="eyebrow">Join the List</div>
+  <h3>Be first to know.</h3>
+  <p>New drops, limited releases, and studio notes — straight to your inbox.</p>
+  <form class="newsletter-popup-form" onsubmit="return false;">
+    <input type="email" placeholder="Enter your email" required />
+    <button type="submit" class="btn btn-dark">Subscribe</button>
+  </form>
+</div>
+
+<!-- ===================== QUICK VIEW MODAL ===================== -->
+<div class="quickview-backdrop" id="quickviewBackdrop"></div>
+<div class="quickview-modal" id="quickviewModal">
+  <button class="icon-btn quickview-close" id="quickviewCloseBtn" aria-label="Close quick view">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+  <div class="quickview-grid" id="quickviewGrid"></div>
+</div>
+
+
+<main id="app">
+<div id="view-home" class="view">
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <video
+      id="heroVideo"
+      class="hero-video"
+      autoplay
+      loop
+      playsinline
+      preload="auto"
+      poster="images/hero-founder.jpg"
+      aria-hidden="true"
+    >
+      <source src="videos/hero-video.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-tag reveal">Founded in Nigeria. Designed for the World.</div>
+    <h1 class="reveal reveal-delay-1">WE BUILD WHAT PEOPLE REMEMBER.</h1>
+    <p class="reveal reveal-delay-2">
+      ATELIER is a multidisciplinary Creative House building brands, products, digital experiences, AI campaigns, and future ventures. We combine branding, strategy, design, AI creativity, storytelling, and technology to create timeless work.
+    </p>
+    <div class="hero-meta reveal reveal-delay-2">Home of LARD VARSITY.</div>
+    <div class="hero-buttons reveal reveal-delay-3">
+      <a href="#work" class="btn btn-primary">View Our Work</a>
+      <a href="#work" class="btn btn-outline">Explore LARD VARSITY</a>
+    </div>
+  </div>
+  <button type="button" id="heroSoundToggle" class="hero-sound-toggle" aria-pressed="false" aria-label="Turn sound on">
+    <span class="hero-sound-icon" aria-hidden="true">🔊</span><span class="hero-sound-label">Sound On</span>
+  </button>
+</section>
+
+<script>
+  (function () {
+    var video = document.getElementById('heroVideo');
+    var soundBtn = document.getElementById('heroSoundToggle');
+    if (!video || !soundBtn) return;
+
+    var icon = soundBtn.querySelector('.hero-sound-icon');
+    var label = soundBtn.querySelector('.hero-sound-label');
+
+    function showSoundOnState() {
+      icon.textContent = '🔊';
+      label.textContent = 'Sound On';
+      soundBtn.setAttribute('aria-pressed', 'false');
+      soundBtn.setAttribute('aria-label', 'Turn sound on');
+    }
+
+    function showMuteState() {
+      icon.textContent = '🔇';
+      label.textContent = 'Mute';
+      soundBtn.setAttribute('aria-pressed', 'true');
+      soundBtn.setAttribute('aria-label', 'Mute sound');
+    }
+
+    // Attempt autoplay with sound first (video is not muted in markup).
+    var playAttempt = video.play();
+    if (playAttempt !== undefined) {
+      playAttempt
+        .then(function () {
+          // Autoplay succeeded — reflect actual mute state in the UI.
+          if (video.muted) {
+            showSoundOnState();
+          } else {
+            showMuteState();
+          }
+        })
+        .catch(function () {
+          // Browser blocked autoplay with sound. Fall back to silent
+          // autoplay so the cinematic background still plays, and let
+          // the visitor opt in to sound with one click.
+          video.muted = true;
+          video.play().catch(function () {
+            /* Autoplay fully blocked; poster image remains visible. */
+          });
+          showSoundOnState();
+        });
+    }
+
+    soundBtn.addEventListener('click', function () {
+      if (video.muted) {
+        video.muted = false;
+        video.play().catch(function () {});
+        showMuteState();
+      } else {
+        video.muted = true;
+        showSoundOnState();
+      }
+    });
+  })();
+</script>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="who-grid">
+      <div class="who-copy reveal">
+        <div class="eyebrow">Who We Are</div>
+        <h2 style="font-size:2.3rem;font-weight:800;letter-spacing:-0.02em;line-height:1.15;margin-bottom:1.5rem;">WE DON'T JUST DESIGN.<br/>WE BUILD IDENTITY.</h2>
+        <p>Every unforgettable brand begins with intention. ATELIER helps founders transform ideas into experiences people genuinely connect with.</p>
+        <p>We merge strategy, creativity, technology, and AI to produce brands that feel timeless, premium, and purposeful.</p>
+        <p>Everything we build exists for one reason: create work people never forget.</p>
+      </div>
+      <div class="who-photo reveal reveal-delay-1"><img src="images/atelier-founder.jpg" alt="ATELIER founder at work in the studio" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Services</div>
+      <h2>What we do.</h2>
+    </div>
+    <div class="services-list reveal">
+      <div class="service-row"><span>Brand Identity</span><span>01</span></div>
+      <div class="service-row"><span>Creative Strategy</span><span>02</span></div>
+      <div class="service-row"><span>Creative Direction</span><span>03</span></div>
+      <div class="service-row"><span>Web Experiences</span><span>04</span></div>
+      <div class="service-row"><span>AI Creative Production</span><span>05</span></div>
+      <div class="service-row"><span>Editorial Photography</span><span>06</span></div>
+      <div class="service-row"><span>Product Campaigns</span><span>07</span></div>
+      <div class="service-row"><span>Motion Design</span><span>08</span></div>
+      <div class="service-row"><span>Content Systems</span><span>09</span></div>
+      <div class="service-row"><span>Digital Products</span><span>10</span></div>
+      <div class="service-row"><span>Creative Consulting</span><span>11</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="feature-block reveal">
+      <div class="feature-copy">
+        <div class="eyebrow">Featured Work</div>
+        <h3>LARD VARSITY®</h3>
+        <p>Built From Earth. Worn With Purpose.<br/><br/>A premium streetwear label built around craftsmanship, simplicity, and intentional living. Heavyweight essentials. Minimal design. Made in Nigeria. Created for people who see beyond trends.</p>
+        <a href="#/shop" class="btn btn-primary" style="width:fit-content;">Explore the Brand</a>
+      </div>
+      <div class="feature-photo"><img src="images/campaign-photography.jpg" alt="LARD VARSITY campaign photography" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<section id="lookbook">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Lookbook</div>
+      <h2>Worn by the awake.</h2>
+    </div>
+    <div class="lookbook-grid reveal">
+      <img src="images/lookbook-corridor.jpg" alt="LARD VARSITY lookbook — walking through architectural corridor" loading="lazy" />
+      <img src="images/lookbook-portrait-wall.jpg" alt="LARD VARSITY lookbook — portrait against concrete wall" loading="lazy" />
+      <img src="images/lookbook-seated-ledge.jpg" alt="LARD VARSITY lookbook — seated on concrete ledge" loading="lazy" />
+      <img src="images/lookbook-gallery-walk.jpg" alt="LARD VARSITY lookbook — walking through gallery space" loading="lazy" />
+      <img src="images/embroidery-detail.jpg" alt="LARD VARSITY embroidery detail close-up" loading="lazy" />
+      <img src="images/neck-label-detail.jpg" alt="LARD VARSITY woven neck label detail" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section class="founder-video" id="founder-video">
+  <video
+    class="founder-video-el"
+    autoplay
+    loop
+    muted
+    playsinline
+    preload="auto"
+    aria-hidden="true"
+  >
+    <source src="videos/atelier-founder.mp4" type="video/mp4" />
+  </video>
+</section>
+
+<section class="philosophy" id="philosophy">
+  <div class="wrap reveal">
+    <h2>LESS.<br/>BETTER.<br/>LONGER.</h2>
+    <ul>
+      <li>We believe less creates more.</li>
+      <li>We believe quality speaks louder than quantity.</li>
+      <li>We believe consistency creates trust.</li>
+      <li>We believe every detail matters.</li>
+      <li>We believe purpose never goes out of style.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Process</div>
+      <h2>How we work.</h2>
+    </div>
+    <div class="process-grid reveal">
+      <div class="process-item"><div class="process-num">01</div><h4>Discover</h4><p>Understand the vision.</p></div>
+      <div class="process-item"><div class="process-num">02</div><h4>Design</h4><p>Create timeless identity systems.</p></div>
+      <div class="process-item"><div class="process-num">03</div><h4>Develop</h4><p>Build premium digital experiences.</p></div>
+      <div class="process-item"><div class="process-num">04</div><h4>Launch</h4><p>Tell unforgettable stories.</p></div>
+      <div class="process-item"><div class="process-num">05</div><h4>Grow</h4><p>Scale through systems, storytelling, and community.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ecosystem" id="ventures">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="color:rgba(255,255,255,0.5);">Our Ecosystem</div>
+      <h2 style="color:#fff;">Everything lives here.</h2>
+    </div>
+    <div class="eco-flow reveal">
+      <div class="eco-node">
+        <div class="eyebrow">ATELIER®</div>
+        <h4>The Creative House</h4>
+      </div>
+      <div class="eco-arrow">↓</div>
+      <div class="eco-node">
+        <div class="eyebrow">LARD VARSITY®</div>
+        <h4>Premium Streetwear</h4>
+      </div>
+      <div class="eco-arrow">↓</div>
+      <div class="eco-node">
+        <div class="eyebrow">AI Lab</div>
+        <h4>Experiments &amp; Automation</h4>
+        <p>AI experiments, campaign production, creative automation, prompt engineering.</p>
+      </div>
+      <div class="eco-arrow">↓</div>
+      <div class="eco-node">
+        <div class="eyebrow">ATELIER Digital</div>
+        <h4>Web &amp; Brand Systems</h4>
+        <p>Web design, brand systems, creative strategy.</p>
+      </div>
+      <div class="eco-arrow">↓</div>
+      <div class="eco-node">
+        <div class="eyebrow">Media</div>
+        <h4>Stories, Told Well</h4>
+        <p>Campaign films, editorial photography, lookbooks, product stories, brand films, social content.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Journal</div>
+      <h2>Notes from the studio.</h2>
+      <p>A collection of insights, behind-the-scenes stories, creative experiments, AI workflows, branding lessons, and the journey of building timeless brands.</p>
+    </div>
+    <div class="journal-topics reveal">
+      <span class="topic-chip">Brand Strategy</span>
+      <span class="topic-chip">AI Design</span>
+      <span class="topic-chip">Fashion</span>
+      <span class="topic-chip">Creative Direction</span>
+      <span class="topic-chip">Business</span>
+      <span class="topic-chip">Storytelling</span>
+      <span class="topic-chip">Web Design</span>
+      <span class="topic-chip">Entrepreneurship</span>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="shop-block reveal">
+      <div class="shop-photo"><img src="images/shop-folded-product.jpg" alt="LARD VARSITY folded product photography" loading="lazy" /></div>
+      <div class="shop-copy">
+        <div class="eyebrow">Shop</div>
+        <h3>LARD VARSITY®</h3>
+        <div class="tag">Premium Heavyweight Streetwear</div>
+        <div class="shop-links">
+          <a href="#/shop">New Arrivals</a>
+          <a href="#/shop">Limited Drops</a>
+          <a href="#/shop">Collections</a>
+          <a href="#lookbook">Lookbook</a>
+          <a href="#/info/size-guide">Size Guide</a>
+          <a href="#/info/shipping">Shipping</a>
+        </div>
+        <a href="#/shop" class="btn btn-dark" style="width:fit-content;">Shop the Drop</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Contact</div>
+        <h2 style="font-size:2.3rem;font-weight:800;letter-spacing:-0.02em;line-height:1.15;margin-bottom:1.5rem;">LET'S BUILD SOMETHING REMARKABLE.</h2>
+        <p style="font-size:1.05rem;line-height:1.75;color:var(--muted);max-width:32rem;margin-bottom:2rem;">
+          Whether you're launching a company, building a fashion label, creating a digital product, or looking for creative direction, we'd love to hear your story. Every remarkable brand begins with a conversation.
+        </p>
+        <a href="mailto:Mani223x@gmail.com" class="btn btn-border">Start a Project</a>
+      </div>
+      <dl class="contact-info reveal reveal-delay-1">
+        <dt>Email</dt>
+        <dd><a href="mailto:Mani223x@gmail.com">Mani223x@gmail.com</a></dd>
+        <dt>Location</dt>
+        <dd>Nigeria</dd>
+        <dt>Instagram</dt>
+        <dd>@atelier &nbsp;·&nbsp; @lardvarsity</dd>
+        <dt>Response Time</dt>
+        <dd>Within 24 Hours</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</div><!-- /view-home -->
+
+<!-- ===================== SHOP VIEW ===================== -->
+<div id="view-shop" class="view" hidden>
+  <div class="wrap shop-header">
+    <div class="eyebrow">Shop</div>
+    <h2 class="shop-title">LARD VARSITY®</h2>
+    <p class="shop-sub">Premium heavyweight streetwear. Built from earth, worn with purpose.</p>
+  </div>
+  <div class="wrap shop-toolbar">
+    <div class="toolbar-left">
+      <input type="text" id="shopSearch" class="toolbar-input" placeholder="Search products…" />
+      <select id="filterCategory" class="toolbar-select">
+        <option value="all">All Categories</option>
+        <option value="tees">Tees</option>
+      </select>
+      <select id="filterSize" class="toolbar-select">
+        <option value="all">All Sizes</option>
+        <option value="XS">XS</option><option value="S">S</option><option value="M">M</option>
+        <option value="L">L</option><option value="XL">XL</option>
+      </select>
+      <select id="filterAvailability" class="toolbar-select">
+        <option value="all">All Availability</option>
+        <option value="in-stock">In Stock</option>
+        <option value="low-stock">Low Stock</option>
+      </select>
+    </div>
+    <div class="toolbar-right">
+      <select id="sortBy" class="toolbar-select">
+        <option value="featured">Sort: Featured</option>
+        <option value="newest">Sort: Newest</option>
+        <option value="price-asc">Sort: Price (Low–High)</option>
+        <option value="price-desc">Sort: Price (High–Low)</option>
+        <option value="az">Sort: A–Z</option>
+      </select>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="productGrid" class="product-grid"></div>
+    <div id="noResults" class="no-results" hidden>No products match your filters.</div>
+  </div>
+</div>
+
+<!-- ===================== PRODUCT VIEW ===================== -->
+<div id="view-product" class="view" hidden>
+  <div class="wrap product-page" id="productPage"></div>
+  <div class="wrap related-section">
+    <div class="eyebrow">Complete the Look</div>
+    <h3 class="related-title">You may also like</h3>
+    <div id="relatedGrid" class="product-grid product-grid-related"></div>
+  </div>
+  <div class="wrap related-section" id="recentlyViewedSection" hidden>
+    <div class="eyebrow">Recently Viewed</div>
+    <div id="recentGrid" class="product-grid product-grid-related"></div>
+  </div>
+</div>
+
+<!-- ===================== CHECKOUT VIEW ===================== -->
+<div id="view-checkout" class="view" hidden>
+  <div class="wrap checkout-wrap">
+    <h2 class="section-title-lg">Checkout</h2>
+    <div class="checkout-grid">
+      <div class="checkout-form">
+        <div class="form-block">
+          <h4>Customer Information</h4>
+          <input class="input" type="email" placeholder="Email address" />
+          <input class="input" type="tel" placeholder="Phone number" />
+        </div>
+        <div class="form-block">
+          <h4>Shipping Address</h4>
+          <input class="input" type="text" placeholder="Full name" />
+          <input class="input" type="text" placeholder="Address" />
+          <div class="input-row">
+            <input class="input" type="text" placeholder="City" />
+            <input class="input" type="text" placeholder="State / Region" />
+          </div>
+          <div class="input-row">
+            <input class="input" type="text" placeholder="Postal code" />
+            <input class="input" type="text" placeholder="Country" />
+          </div>
+        </div>
+        <div class="form-block">
+          <h4>Delivery Method</h4>
+          <label class="radio-row"><input type="radio" name="delivery" checked /> Standard Delivery — 5–7 days — Free</label>
+          <label class="radio-row"><input type="radio" name="delivery" /> Express Delivery — 2–3 days — $10</label>
+        </div>
+        <div class="form-block">
+          <h4>Payment</h4>
+          <p class="muted-note">Payment integration coming soon — this is an interface preview only.</p>
+          <input class="input" type="text" placeholder="Card number" disabled />
+          <div class="input-row">
+            <input class="input" type="text" placeholder="MM / YY" disabled />
+            <input class="input" type="text" placeholder="CVC" disabled />
+          </div>
+        </div>
+      </div>
+      <div class="checkout-summary">
+        <h4>Order Summary</h4>
+        <div id="checkoutItems" class="checkout-items"></div>
+        <div class="promo-row">
+          <input class="input" type="text" placeholder="Promo code" />
+          <button class="btn btn-border" type="button">Apply</button>
+        </div>
+        <div class="summary-line"><span>Subtotal</span><span id="checkoutSubtotal">$0</span></div>
+        <div class="summary-line"><span>Estimated Shipping</span><span>Free</span></div>
+        <div class="summary-line summary-total"><span>Total</span><span id="checkoutTotal">$0</span></div>
+        <button class="btn btn-dark checkout-place-btn" id="placeOrderBtn">Place Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== LOGIN / REGISTER / FORGOT ===================== -->
+<div id="view-login" class="view" hidden>
+  <div class="wrap auth-wrap">
+    <h2 class="section-title-lg">Sign In</h2>
+    <form class="auth-form" onsubmit="return false;">
+      <input class="input" type="email" placeholder="Email address" required />
+      <input class="input" type="password" placeholder="Password" required />
+      <button class="btn btn-dark" type="submit">Sign In</button>
+    </form>
+    <p class="auth-links"><a href="#/account/forgot">Forgot password?</a> &nbsp;·&nbsp; <a href="#/account/register">Create an account</a></p>
+  </div>
+</div>
+
+<div id="view-register" class="view" hidden>
+  <div class="wrap auth-wrap">
+    <h2 class="section-title-lg">Create Account</h2>
+    <form class="auth-form" onsubmit="return false;">
+      <input class="input" type="text" placeholder="Full name" required />
+      <input class="input" type="email" placeholder="Email address" required />
+      <input class="input" type="password" placeholder="Password" required />
+      <button class="btn btn-dark" type="submit">Create Account</button>
+    </form>
+    <p class="auth-links"><a href="#/account/login">Already have an account? Sign in</a></p>
+  </div>
+</div>
+
+<div id="view-forgot" class="view" hidden>
+  <div class="wrap auth-wrap">
+    <h2 class="section-title-lg">Reset Password</h2>
+    <form class="auth-form" onsubmit="return false;">
+      <input class="input" type="email" placeholder="Email address" required />
+      <button class="btn btn-dark" type="submit">Send Reset Link</button>
+    </form>
+    <p class="auth-links"><a href="#/account/login">Back to sign in</a></p>
+  </div>
+</div>
+
+<!-- ===================== ACCOUNT DASHBOARD ===================== -->
+<div id="view-account" class="view" hidden>
+  <div class="wrap account-wrap">
+    <h2 class="section-title-lg">My Account</h2>
+    <div class="account-summary" id="accountSummary">
+      <div class="account-summary-info">
+        <p class="account-summary-name" id="acctName">&nbsp;</p>
+        <p class="muted-note" id="acctEmail">&nbsp;</p>
+      </div>
+      <div class="account-stats">
+        <span>Loyalty Points: <strong id="acctLoyalty">0</strong></span>
+        <span>Wishlist: <strong id="acctWishlistCount">0</strong></span>
+        <span>Orders: <strong id="acctOrderCount">0</strong></span>
+      </div>
+      <button class="btn btn-border" id="logoutBtn" type="button">Sign Out</button>
+    </div>
+    <div class="account-tabs">
+      <button class="account-tab active" data-tab="orders">Order History</button>
+      <button class="account-tab" data-tab="addresses">Saved Addresses</button>
+      <button class="account-tab" data-tab="wishlist">Wishlist</button>
+      <button class="account-tab" data-tab="profile">Profile</button>
+    </div>
+    <div class="account-panel" id="panel-orders">
+      <p class="muted-note">You have no past orders yet. Start shopping to see your order history here.</p>
+      <a href="#/shop" class="btn btn-border" style="width:fit-content;">Browse the Shop</a>
+    </div>
+    <div class="account-panel" id="panel-addresses" hidden>
+      <p class="muted-note">No saved addresses yet. They'll appear here after checkout.</p>
+    </div>
+    <div class="account-panel" id="panel-wishlist" hidden>
+      <div id="wishlistGrid" class="product-grid"></div>
+      <p class="muted-note" id="wishlistEmpty">Your wishlist is empty — tap the heart icon on any product to save it.</p>
+    </div>
+    <div class="account-panel" id="panel-profile" hidden>
+      <form class="auth-form" onsubmit="return false;">
+        <input class="input" type="text" placeholder="Full name" />
+        <input class="input" type="email" placeholder="Email address" />
+        <button class="btn btn-dark" type="submit">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== INFO / POLICY VIEW ===================== -->
+<div id="view-info" class="view" hidden>
+  <div class="wrap info-wrap">
+    <h2 class="section-title-lg" id="infoTitle">Policy</h2>
+    <div id="infoBody" class="info-body"></div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">ATELIER®</div>
+        <p class="footer-tagline">A Creative House Building Brands, Products &amp; Digital Experiences.</p>
+        <div class="currency-selector">
+          <label for="currencySelect" class="sr-only">Currency</label>
+          <select id="currencySelect" class="toolbar-select">
+            <option value="USD">USD $</option>
+            <option value="NGN">NGN ₦</option>
+            <option value="EUR">EUR €</option>
+            <option value="GBP">GBP £</option>
+          </select>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <a href="#home">Home</a>
+        <a href="#studio">Studio</a>
+        <a href="#work">Work</a>
+        <a href="#ventures">Ventures</a>
+        <a href="#journal">Journal</a>
+        <a href="#/shop">Shop</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Help</h5>
+        <a href="#/info/shipping">Shipping</a>
+        <a href="#/info/returns">Returns</a>
+        <a href="#/info/faqs">FAQs</a>
+        <a href="#/info/privacy">Privacy Policy</a>
+        <a href="#/info/terms">Terms of Service</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Pinterest</a>
+        <a href="#">LinkedIn</a>
+        <div style="margin-top:1.5rem;">
+          <span style="color:var(--muted);font-weight:400;font-size:.85rem;">Join our list for drops &amp; studio notes.</span>
+          <form class="newsletter-form" onsubmit="return false;" style="margin-top:.75rem;">
+            <input type="email" placeholder="Enter your email" required />
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ATELIER®. All rights reserved.</span>
+      <span>Built with intention. Designed for the future.</span>
+    </div>
+  </div>
+</footer>
+
+
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/newsletter.js"></script>
+
+
+<!-- Klaviyo Onsite Tracking -->
+<script async type='text/javascript' src='https://static.klaviyo.com/onsite/js/Rq5V7y/klaviyo.js?company_id=Rq5V7y'></script>
+<script type="text/javascript">!function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();</script>
+
+<!-- Paystack Inline Checkout SDK -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</body>
+</html>

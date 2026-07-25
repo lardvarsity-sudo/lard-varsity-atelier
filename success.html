@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Payment Successful | ATELIER®</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .success-screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem 1.5rem;
+  }
+  .success-screen .success-check{
+    width:56px;height:56px;margin:0 auto 1.75rem;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    border:1.5px solid currentColor;
+  }
+  .success-screen h1{
+    font-size:1.9rem;
+    letter-spacing:-0.01em;
+    margin-bottom:.75rem;
+  }
+  .success-screen p{
+    opacity:.75;
+    margin-bottom:1.75rem;
+  }
+  .success-screen .success-ref{
+    font-size:.8rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    opacity:.55;
+    margin-bottom:2.5rem;
+  }
+  .success-screen .success-ref span{
+    opacity:1;
+    font-weight:600;
+  }
+</style>
+</head>
+<body>
+
+<div class="success-screen wrap">
+  <div>
+    <div class="success-check" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h1>Payment Successful</h1>
+    <p>Thank you for shopping with LARD VARSITY.</p>
+    <div class="success-ref">Order Reference: <span id="orderReference">—</span></div>
+    <a href="index.html#/shop" class="btn btn-dark">Continue Shopping</a>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref');
+  if (ref) {
+    document.getElementById('orderReference').textContent = ref;
+  }
+</script>
+
+</body>
+</html>
